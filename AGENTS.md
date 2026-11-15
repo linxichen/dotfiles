@@ -187,14 +187,15 @@ Alternatively, inside Neovim run `:checkhealth`.
 
 ### AI agents (`./deploy.sh ai`)
 
-Deploy all four with `./deploy.sh ai`. `claude`, `codex` and `orca` must be stowed with `--no-folding` (deploy.sh does this): their target directories are live application state, and folding would link them into this public repo.
+Deploy all five with `./deploy.sh ai`. `claude`, `codex`, `git` and `orca` must be stowed with `--no-folding` (deploy.sh does this): their target directories are live application state, and folding would link them into this public repo.
 
 | Package | Files | System Deps | External Setup |
 |---|---|---|---|
 | **aider** | `.aider.conf.yml` | `aider` (pip/brew) | Stow only |
 | **claude** | `.claude/CLAUDE.md` (global Claude Code instructions) | `claude` (Claude Code) | `stow --no-folding claude -t ~` |
 | **codex** | `.codex/AGENTS.md` (global Codex instructions) | `codex` | `stow --no-folding codex -t ~` |
-| **orca** | `.agents/orca-policy.md` (personal Orca orchestration policy, which both files above point to) | Orca app (`orca` CLI on macOS, `orca-ide` on Linux) | `stow --no-folding orca -t ~` |
+| **git** | `.config/git/ignore` (global gitignore: Claude Code local settings, Orca `.tmp/` scratch) | `git` | `stow --no-folding git -t ~` |
+| **orca** | `.agents/orca-policy.md` and `.agents/skills/` (Orca delivery policy and skills); `.claude/skills/` links to the shared skills | Orca app (`orca` CLI on macOS, `orca-ide` on Linux) | `stow --no-folding orca -t ~` |
 
 ## Platform Detection (for agents)
 

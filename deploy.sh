@@ -34,7 +34,7 @@ usage() {
 Usage: $0 [options] [package|bundle...]
 
 Bundles:
-  ai               aider claude codex orca (AI agent configuration)
+  ai               aider claude codex git orca (AI agent configuration)
 
 Options:
   --dry-run        Show the plan and exit without changing anything
@@ -66,7 +66,7 @@ is_stow_package() {
 # Members are still probed one by one: a bundle saves typing, nothing more.
 expand_bundle() {
     case "$1" in
-        ai) echo "aider claude codex orca" ;;
+        ai) echo "aider claude codex git orca" ;;
         *)  echo "$1" ;;
     esac
 }
@@ -74,10 +74,11 @@ expand_bundle() {
 # Packages that link into an application's own state directory must not fold.
 # Where ~/.claude, ~/.codex or ~/.agents does not exist yet, stow would link the
 # whole directory into this repo, and the application would then write its
-# credentials, history and installed skills into the working tree.
+# credentials, history and installed skills into the working tree. git links
+# into ~/.config, which every XDG application writes to.
 stow_flags() {
     case "$1" in
-        claude|codex|orca) echo "--no-folding" ;;
+        claude|codex|git|orca) echo "--no-folding" ;;
     esac
 }
 

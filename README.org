@@ -22,7 +22,7 @@ themselves first (=brew install tmux herdr stow=, etc.); anything not on your
 #+BEGIN_SRC bash
 ./deploy.sh                 # plan everything, confirm, apply
 ./deploy.sh tmux herdr      # only these packages
-./deploy.sh ai              # only a bundle: aider claude codex orca
+./deploy.sh ai              # only a bundle: aider claude codex git orca
 ./deploy.sh --dry-run       # show the plan and stop
 ./deploy.sh --all           # include packages whose tool is not installed
 ./deploy.sh --help
@@ -70,16 +70,28 @@ framework itself.
 Use =--all= to bypass the check entirely.
 
 A bundle names a group of related packages so a new machine can deploy them in
-one word. =ai= expands to =aider claude codex orca=. Each member is still
+one word. =ai= expands to =aider claude codex git orca=. Each member is still
 probed on its own, so a machine without =codex= gets no =~/.codex=. Bundles
 live in =expand_bundle= in =deploy.sh=.
 
-The =claude=, =codex= and =orca= packages link into directories their
-applications write to (=~/.claude=, =~/.codex=, =~/.agents=), so they are stowed
-with =--no-folding=: if the directory does not exist yet, stow creates it rather
-than linking the whole directory into this repo. Folding there would put
-credentials and session history into the working tree of a public repo. Stow
-such packages by hand with the same flag: =stow --no-folding claude -t ~=.
+The =claude=, =codex=, =git= and =orca= packages link into directories
+applications write to (=~/.claude=, =~/.codex=, =~/.config=, =~/.agents=), so
+they are stowed with =--no-folding=: if the directory does not exist yet, stow
+creates it rather than linking the whole directory into this repo. Folding there
+would put credentials and session history into the working tree of a public
+repo. Stow such packages by hand with the same flag:
+=stow --no-folding claude -t ~=.
+
+The =git= package holds the global ignore file, =~/.config/git/ignore=. It keeps
+Claude Code's local settings and Orca's =.tmp/= Run scratch out of every
+repository.
+
+The =orca= package includes the orchestration policy and five delivery skills
+under =~/.agents/skills/=. Codex discovers that shared location; Claude Code
+gets matching links under =~/.claude/skills/=. The policy routes ordinary work
+through =tracer-bullet-delivery= and four focused pstack principles. Their
+sources and local adaptations are recorded with the skills. Restow =orca=
+with =--no-folding= to install or update this set on another machine.
 
 Files that live in a package but should not be deployed go in that package's
 =.stow-local-ignore= (see =vim/=, which keeps several unused vimrc variants).

@@ -1,0 +1,5 @@
+# Claude Code per-machine settings
+**/.claude/settings.local.json
+
+# Orca Run scratch (see ~/.agents/orca-policy.md, "Workers")
+.tmp/

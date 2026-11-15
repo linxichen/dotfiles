@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tracer Bullet Delivery"
+  short_description: "Deliver small working slices with focused review"
+  default_prompt: "Use $tracer-bullet-delivery to deliver the next observable slice and verify it on the intended surface."
