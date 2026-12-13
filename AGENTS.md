@@ -195,7 +195,7 @@ Deploy all five with `./deploy.sh ai`. `claude`, `codex`, `git` and `orca` must 
 | **claude** | `.claude/CLAUDE.md` (global Claude Code instructions) | `claude` (Claude Code) | `stow --no-folding claude -t ~` |
 | **codex** | `.codex/AGENTS.md` (global Codex instructions) | `codex` | `stow --no-folding codex -t ~` |
 | **git** | `.config/git/ignore` (global gitignore: Claude Code local settings, Orca `.tmp/` scratch) | `git` | `stow --no-folding git -t ~` |
-| **orca** | `.agents/orca-policy.md` and `.agents/skills/` (Orca delivery policy and skills); `.claude/skills/` links to the shared skills | Orca app (`orca` CLI on macOS, `orca-ide` on Linux) | `stow --no-folding orca -t ~` |
+| **orca** | `.agents/skills/` (shared Orca skills); `.claude/skills/` links to them. The policy itself lives outside this repo: `~/gits/vibe-central/orca/orca-policy.md`, symlinked as `~/.agents/orca-policy.md -> ../gits/vibe-central/orca/orca-policy.md` | Orca app (`orca` CLI on macOS, `orca-ide` on Linux) | `stow --no-folding orca -t ~`, then create the policy symlink |
 
 ## Platform Detection (for agents)
 
